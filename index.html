@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f3e9">
+<title>Kara’s Closet</title>
+<style>
+:root{--paper:#f6f3e9;--panel:#fffdf8;--ink:#28291e;--muted:#55584a;--olive:#3e4932;--line:#dcd7c8;--serif:Georgia,serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line)}.mast,main{max-width:1220px;margin:auto;padding:0 clamp(16px,4vw,48px)}.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px}.brand{font:700 23px var(--serif);white-space:nowrap}nav{display:flex;gap:5px}button,input,select{font:inherit}button,.button{min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button:hover,.button:hover{border-color:var(--olive)}:focus-visible{outline:3px solid #97613b;outline-offset:2px}button[aria-current],.primary{background:var(--olive);color:white;border-color:var(--olive)}button:disabled{opacity:.5;cursor:default}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:center;padding:clamp(24px,5vw,70px);margin-top:24px;border-radius:20px;background:#e6e8d9}.hero h1{font-size:clamp(44px,7vw,88px);line-height:.99;margin:9px 0 14px;letter-spacing:-.06em}.hero p{margin:0;max-width:42ch}.eyebrow{font-size:.74rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:#454f37}.hero img{width:100%;height:clamp(165px,25vw,330px);object-fit:cover;object-position:center 38%;border-radius:130px 130px 12px 12px}.swatches{display:flex;gap:9px;margin-top:19px}.swatches span{width:24px;height:24px;border-radius:50%;border:1px solid #28291e33}h1,h2,h3{font-family:var(--serif);line-height:1.12}h1{font-size:clamp(34px,5vw,60px);margin:30px 0 8px}h2{font-size:clamp(29px,4vw,44px);margin:0}h3{font-size:1.27rem;margin:0}p{margin:8px 0}.muted,small{color:var(--muted)}main{padding-bottom:110px}.section{margin-top:30px}.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.stats,.toolbar,.actions,.tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.stats{margin:18px 0}.pill,.tag{border-radius:100px;background:#eeeade;padding:5px 10px;font-size:.82rem}.tag.good{background:#e0e7d7}.tag.warn{background:#f1e1d2}.toolbar{padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:15px 0}.toolbar label{display:flex;align-items:center;gap:6px;font-size:.89rem}input:not([type=checkbox]),select{border:1px solid #bcb8ab;background:white;color:var(--ink);padding:8px 9px;border-radius:7px;min-height:44px;max-width:100%}input[type=checkbox]{width:20px;height:20px;accent-color:var(--olive)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px}.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.box{padding:16px}.details{padding:14px;display:grid;gap:8px}.details p{margin:0}.media{aspect-ratio:4/4.2;position:relative;overflow:hidden;background:radial-gradient(at 46% 34%,#f7f2e6,#e7decd);display:grid;place-items:center}.media img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 33%;background:#eee9df}.art{display:block;width:58%;height:73%;background:var(--tone);filter:drop-shadow(0 5px 7px #0004);clip-path:polygon(32% 5%,42% 2%,46% 12%,54% 12%,58% 2%,68% 5%,98% 25%,85% 46%,72% 37%,73% 95%,27% 95%,28% 37%,15% 46%,2% 25%)}.art.layer,.art.sweater{clip-path:polygon(32% 6%,43% 2%,48% 13%,52% 13%,57% 2%,68% 6%,82% 15%,99% 84%,83% 90%,72% 43%,73% 97%,27% 97%,28% 43%,17% 90%,1% 84%,18% 15%)}.art.bottom{clip-path:polygon(22% 1%,78% 1%,91% 98%,60% 98%,50% 42%,40% 98%,9% 98%)}.art.shoes{clip-path:polygon(10% 37%,40% 47%,53% 60%,81% 64%,94% 76%,94% 89%,8% 89%,4% 76%);height:52%}.art.belt{height:11%;border-radius:14px;clip-path:none}.fallback-label{position:absolute;bottom:7px;left:8px;font-size:.68rem;background:#fffdf8dd;padding:2px 5px;border-radius:4px}.split{display:grid;grid-template-columns:minmax(260px,1fr) 1.5fr;gap:16px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.tiles .media{border-radius:9px}.tiles p{font-size:.86rem}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.fields label{display:grid;gap:4px;font-size:.9rem}.fields .wide{grid-column:1/-1}.rows{display:grid;gap:8px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}progress{width:100%;accent-color:var(--olive)}dialog{width:min(600px,calc(100% - 24px));max-height:85dvh;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:20px}dialog::backdrop{background:#24262099}.notice{position:fixed;bottom:18px;right:16px;z-index:5;background:var(--ink);color:white;padding:10px 15px;border-radius:10px;max-width:min(90vw,450px)}.notice:empty{display:none}.danger{color:#8a3523}.label{font-size:.82rem;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:690px){.mast{min-height:55px}nav{position:fixed;bottom:0;left:0;right:0;z-index:4;justify-content:space-around;background:var(--panel);border-top:1px solid var(--line);padding:5px 4px calc(5px + env(safe-area-inset-bottom));gap:1px}nav button{flex:1;font-size:.78rem;padding:6px 2px;border-color:transparent}.notice{bottom:75px}.hero{grid-template-columns:1.25fr .8fr;gap:12px;margin-top:14px;padding:17px}.hero h1{font-size:clamp(34px,9vw,52px)}.hero p{font-size:.87rem}.hero img{height:150px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.details{padding:10px}.details h3{font-size:1.03rem}.details p,.details button,.details .button{font-size:.82rem}.details .actions>*{width:100%}.split{grid-template-columns:1fr}.toolbar label{font-size:.82rem}.fittext{font-size:.81rem}}
+@media(max-width:330px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="mast"><span class="brand">Kara’s Closet</span><nav aria-label="Main navigation" id="nav"></nav></div></header>
+<main id="main"></main>
+<dialog id="editor"></dialog>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const money = value => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:0}).format(value);
+const colors = {ivory:'#e9dfc9',olive:'#626748',white:'#f7f3e8',espresso:'#583d32',oatmeal:'#c8b89b',camel:'#af8052',black:'#302f2d',indigo:'#35465f',brown:'#674533',cognac:'#986038',aubergine:'#694a58'};
+const slots = {top:'Top',bottom:'Bottom',shoes:'Shoes',layer:'Layer',belt:'Belt'};
+const capsule = [
+ ['ivory','Ivory or cream cotton tee','top','ivory',false],['olive','Olive cotton tee','top','olive',false],
+ ['shirt','White button-down','top','white',false],['sweater','Espresso fine-knit sweater','top','espresso',true],
+ ['cardigan','Oatmeal cardigan','layer','oatmeal',false],['blazer','Camel blazer','layer','camel',false],
+ ['coat','Winter coat','layer','aubergine',false],['straight','High-rise straight jeans','bottom','indigo',true,36,'high'],
+ ['bootcut','High-rise bootcut jeans','bottom','indigo',true,36,'high'],['trousers','Black full-length trousers','bottom','black',false],
+ ['chinos','Olive full-length chinos','bottom','olive',false],['sneakers','Neutral sneakers','shoes','ivory',true],
+ ['boots','Brown leather ankle boots','shoes','brown',true],['belt','Cognac belt','belt','cognac',true]
+].map(([id,name,slot,color,owned,inseam,rise])=>({id,name,slot,color,owned,inseam,rise}));
+const at = 'https://americantall.com/products/';
+const atImage = 'https://americantall.com/cdn/shop/files/';
+const q = 'https://www.quince.com/women/';
+const gap = 'https://www.gap.com/browse/product.do?pid=';
+const cdn = 'https://content.gapinc.com/b/';
+const parkaImage = 'https://www.eddiebauer.com/cdn/shop/files/EB000759W_AUB_C1.jpg?v=1793200475&width=720';
+const catalog = [
+ ['ivory-tee','ivory','Organic Cotton Sweater Tee','Quince',39.90,q+'100-organic-cotton-sweater-tee?color=ivory&gender=women','Ivory. Fine-knit cotton. Check torso length before buying.','https://images.quince.com/1DBXPiIAVBFyD0PrBFZSZ4/60884b1bd31f6aa5fc454fee76843875/W-SWT-166-IVRY-02_EDITED.jpg?w=720&q=75'],
+ ['olive-tee','olive','Cotton Modal Scoop Neck Tee','Quince',16,q+'tees/cotton-modal-crew-neck-tee?color=dark-olive','Dark Olive. Cotton blend. Check torso length before buying.',''],
+ ['olive-swing','olive','Cotton Modal Crew Neck Swing Tee','Quince',null,q+'cotton-modal-crewneck-swing-tee?color=dark-olive&size=m','Dark Olive. Swing cut is roomier than Kara’s preferred fit.','',null,null,false,true],
+ ['white-shirt','shirt','Organic Cotton Poplin Classic Shirt','Gap',59.95,gap+'7340400620204','White. Hip-length with a straight fit. Check Tall sizing.','https://content.gapinc.com/b/0062/365/895/cn62365895.png?width=737',null,null,true],
+ ['ribbed-cardigan','cardigan','Cotton Cashmere Fitted Ribbed Cardigan','Quince',49.90,q+'womens-cotton-cashmere-fitted-ribbed-cardigan?color=heather-oatmeal&size=l','Heather Oatmeal. Fitted rib knit. Check sleeve length.','https://images.quince.com/5UgxsCqHCToWjRLLCYsOXT/a0d7f7e16ef2de3b0f6f77a1d63c9a2d/W-SWT-200-HOAT-01_EDITED.jpg?w=720&q=75'],
+ ['crew-cardigan','cardigan','Lightweight Cotton Cashmere Crew Cardigan','Quince',39.90,q+'womens-lightweight-cotton-cashmere-crew-cardigan?color=heather-oatmeal&gender=women','Heather Oatmeal. Lightweight layer. Check sleeve and body length.','https://images.quince.com/6MWBg4aqPuf7OSo1kF9jfi/2b68a6f20054441dff22ee82fa716d06/W-SWT-212-HEAOAT-01_EDITED.jpg?w=720&q=75'],
+ ['camel-blazer','blazer','Slim Italian Lightweight Wool Blazer','Banana Republic',298,'https://bananarepublic.gap.com/browse/product.do?pid=8731070320012','Camel. Slim cut. Regular and Petite shown. Check sleeves.','https://content.gapinc.com/b/0063/196/291/cn63196291.png?width=737'],
+ ['tailored-blazer','blazer','Italian Wool Tailored Blazer','Quince',120,q+'italian-wool-tailored-blazer?color=sahara-camel','Sahara Camel. Single-button tailored cut. Check sleeve length.','https://images.quince.com/3NUskAHVWOVPvkQYz5AugG/7b339cae444de5ba0bd6861c70e1935f/W-JKT-20-SHCML_1223_EDITED_1.jpg?w=720&q=75'],
+ ['winter-parka','coat','Sun Valley Frost Down Parka','Eddie Bauer',149.50,'https://www.eddiebauer.com/products/sun-valley-frost-down-parka-eb000759w?variant=43533584793667','Aubergine. Insulated down parka. Tall listed. Sale price observed.',parkaImage,null,null,true],
+ ['ponte-black','trousers','Flex Ponte Straight Leg Pants','American Tall',109,at+'flex-ponte-straight-leg-pant-in-black','Black. High-rise straight leg. Tall 34″, Extra Tall 36″.',atImage+'American-Tall-Women-SoftFlex-Ponte-Straight-Leg-Pant-Black-Front_76d8f6a9-225d-4ec3-8f4d-e3ffc2eca49a.jpg?v=1779998440&width=700',36,'high',true],
+ ['dart-black','trousers','High Rise Pants with Darts','American Tall',95,at+'high-rise-pant-with-darts-womens-in-black','Black. High rise. Tall 33.5″, Extra Tall 35.5″.',atImage+'American-Tall-Women-High-Rise-Pant-With-Darts-Black-Front_78a3c862-9814-4bc4-8403-22d52db7f8ea.jpg?v=1779995855&width=700',35.5,'high',true],
+ ['wreath-chino','chinos','High Rise Tapered Chino Pants','American Tall',89,at+'hr-tapered-chino-pants-womens-in-wreath-green','Wreath Green. High rise. Tall 35″, Extra Tall 37″. Consider hemming.',atImage+'American-Tall-Women-High-Rise-Tapered-Chino-Pants-Wreath-Green-front_a16e45f2-14a3-4599-8378-02aa9692cde2.jpg?v=1779995998&width=700',37,'high',true],
+ ['commuter-chino','chinos','Stretch Commuter Tapered Chino Pants','American Tall',109,at+'stretch-commuter-tapered-chino-pant-in-olive','Olive. Mid rise. Tall 35″, Extra Tall 37″.',atImage+'American-Tall-Women-Stretch-Commuter-Tapered-Chino-Pant-Olive-Front.jpg?v=1774297795&width=700',37,'mid',true,true],
+ ['almond-cardigan','cardigan','Modern Crewneck Cardigan','Gap',49.95,gap+'8394820324004','Toasted Almond Brown. Slim cotton blend. Slightly cropped.',cdn+'0060/206/856/cn60206856.png?width=737',null,null,true,true]
+].map(([id,need,name,retailer,price,url,note,photo,inseam,rise,tall,compromise])=>({id,need,name,retailer,price,url,note,photo,inseam,rise,tall,compromise,slot:capsule.find(item=>item.id===need).slot,color:capsule.find(item=>item.id===need).color}));
+const profile = {height:'6 ft',size:'US 12–14',inseam:36,rise:'High or extra-high',palette:'Earthy solids',tops:'Skimming and tuckable',lifestyle:'Casual, polished everyday',avoid:'Baggy, boxy and cropped fits',waist:'',hip:'',bust:'',sleeve:'',notes:''};
+const initial = () => ({version:2,profile:{...profile},budget:300,closet:capsule.map(item=>({...item})),wish:{},outfits:[]});
+const KEY = 'karas-closet-v2';
+const newId = () => globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+let data = initial();
+let loadProblem = false;
+try {
+ const saved = localStorage.getItem(KEY);
+ if (saved) data = restore(JSON.parse(saved));
+} catch { loadProblem = true; }
+let view = 'Shop';
+let filters = {category:'',fit:'all',sort:'edit',query:'',budget:false};
+let outfit = {};
+let mood = 'Everyday';
+let onlyOwned = false;
+let closetFilter = 'all';
+let noticeTimer;
+function notify(message) {
+ byId('notice').textContent=message;
+ clearTimeout(noticeTimer);
+ noticeTimer=setTimeout(()=>byId('notice').textContent='',6000);
+}
+function commit(next) {
+ try { localStorage.setItem(KEY,JSON.stringify(next)); }
+ catch { notify('This browser could not save the change. Check available browser storage.'); return false; }
+ data=next;
+ render();
+ return true;
+}
+function change(update) {
+ const next=JSON.parse(JSON.stringify(data));
+ update(next);
+ return commit(next);
+}
+function safePhoto(value) {
+ return typeof value==='string' && (/^https:\/\//i.test(value) || /^data:image\/(?:png|jpeg|webp|gif);base64,[\w+/=]+$/i.test(value)) ? value : '';
+}
+function restore(file) {
+ const raw=file?.data ?? file?.state ?? file;
+ const original=raw?.closet ?? raw?.wardrobe ?? raw?.clothes ?? raw?.items;
+ if (!raw || !Array.isArray(original) || (original.length && !original.some(item=>item && typeof (item.name ?? item.title) === 'string'))) throw Error('Choose a Kara’s Closet JSON backup with a clothing list.');
+ const base=initial();
+ const list=original.map(item=>{
+  if (!item || typeof (item.name ?? item.title) !== 'string') throw Error('A clothing entry is missing its name.');
+  const name=(item.name ?? item.title).trim().slice(0,120);
+  if (!name) throw Error('A clothing entry is missing its name.');
+  const legacySlots={tops:'top',bottoms:'bottom',pants:'bottom',footwear:'shoes',shoe:'shoes',layers:'layer',outerwear:'layer',accessory:'belt',accessories:'belt'};
+  const kind=String(item.slot ?? item.category ?? item.type ?? '').toLowerCase();
+  const match=capsule.find(piece=>piece.id===item.id || piece.name.toLowerCase()===name.toLowerCase());
+  const slot=Object.hasOwn(slots,kind)?kind:(Object.hasOwn(legacySlots,kind)?legacySlots[kind]:match?.slot ?? 'top');
+  const length=Number(item.inseam ?? match?.inseam);
+  return {id:String(item.id ?? match?.id ?? newId()),name,slot,color:Object.hasOwn(colors,item.color)?item.color:match?.color ?? 'ivory',
+   owned:typeof item.owned==='boolean'?item.owned:/^(true|owned|own|purchased)$/i.test(item.owned ?? item.status ?? ''),inseam:length>0&&length<=60?length:null,
+   rise:['high','extra-high','mid','low'].includes(item.rise)?item.rise:match?.rise ?? '',
+   photo:safePhoto(item.photo ?? item.image ?? item.imageData),note:String(item.note ?? item.notes ?? '').slice(0,500),source:typeof item.source==='string'?item.source:''};
+ });
+ if (new Set(list.map(item=>item.id)).size!==list.length || list.some(item=>item.id.startsWith('shop:'))) throw Error('The backup has duplicate or reserved clothing IDs.');
+ const importedProfile=raw.profile ?? raw.fitPassport ?? {};
+ for (const key of Object.keys(profile)) {
+  if (key==='inseam') continue;
+  if (typeof importedProfile[key]==='string'||typeof importedProfile[key]==='number') base.profile[key]=String(importedProfile[key]).slice(0,500);
+ }
+ const inseam=Number(importedProfile.inseam);
+ if (inseam>0 && inseam<=60) base.profile.inseam=inseam;
+ base.closet=list;
+ const budget=Number(raw.budget?.amount ?? raw.budget);
+ if (raw.budget!=null && Number.isFinite(budget)&&budget>=0&&budget<=100000) base.budget=budget;
+ for (const product of catalog) {
+  const saved=raw.wish?.[product.id];
+  if (!saved || !['saved','planned','bought'].includes(saved.status)) continue;
+  const price=Number(saved.price);
+  base.wish[product.id]={status:saved.status,price:saved.price!=null&&saved.price!==''&&Number.isFinite(price)&&price>=0&&price<=100000?price:null};
+ }
+ const validIds=new Set([...list.map(item=>item.id),...catalog.map(item=>'shop:'+item.id)]);
+ const savedOutfits=raw.outfits ?? raw.savedOutfits;
+ if (Array.isArray(savedOutfits)) base.outfits=savedOutfits.flatMap(item=>{
+  if (!item || typeof item!=='object') return [];
+  const pieces=item.pieces ?? item.slots ?? item;
+  const selections={};
+  for (const slot of Object.keys(slots)) {
+   const id=String(pieces[slot]?.id ?? pieces[slot] ?? '');
+   if (validIds.has(id)) selections[slot]=id;
+  }
+  return Object.keys(selections).length ? [{id:String(item.id ?? newId()),name:String(item.name ?? item.title ?? 'Saved outfit').slice(0,100),mood:['Everyday','Polished','Cozy'].includes(item.mood)?item.mood:'Everyday',pieces:selections}] : [];
+ });
+ return base;
+}
+const owned = () => data.closet.filter(item=>item.owned);
+const pending = item => !data.closet.some(piece=>piece.id===item.need&&piece.owned);
+function media(item, eager=false) {
+ const tone=colors[item.color] ?? colors.ivory;
+ const shape=item.id==='sweater'?'sweater':item.slot;
+ return '<div class="media"><span aria-hidden="true" class="art '+shape+'" style="--tone:'+tone+'"></span><span class="fallback-label">Illustration</span>'+(safePhoto(item.photo)?'<img '+(eager?'':'loading="lazy" ')+'referrerpolicy="no-referrer" src="'+esc(item.photo)+'" alt="'+esc(item.name)+'">':'')+'</div>';
+}
+function summary() {
+ const entries=Object.values(data.wish);
+ const total=status=>Math.round(entries.filter(item=>item.status===status).reduce((sum,item)=>sum+Math.round((item.price??0)*100),0))/100;
+ const bought=total('bought'),planned=total('planned');
+ return {bought,planned,left:Math.round((data.budget-bought-planned)*100)/100,unknown:entries.filter(item=>item.status!=='saved'&&item.price===null).length};
+}
+function fits(item) {
+ if (item.slot!=='bottom') return item.tall&&!item.compromise?'tall':'review';
+ if (!item.inseam) return 'review';
+ if (!['high','extra-high'].includes(item.rise) || item.compromise || item.inseam<data.profile.inseam) return 'review';
+ return item.inseam===data.profile.inseam?'exact':'hem';
+}
+const fitLabels={exact:'Exact inseam · high rise',hem:'Long enough to hem · high rise',tall:'Tall option listed',review:'Fit needs review'};
+function outfitScore(pieces,style='Everyday') {
+ const core=['top','bottom','shoes'];
+ let points=core.filter(slot=>pieces[slot]).length*14;
+ if (core.some(slot=>!pieces[slot])) return {points,notes:['Choose a top, bottom and shoes to score a complete outfit.']};
+ const {top,bottom,shoes,layer,belt}=pieces;
+ const notes=['Complete top, bottom and shoes'];
+ const colorMatch=top.color!==bottom.color || ['black','indigo','ivory','espresso'].includes(top.color);
+ if (colorMatch) points+=18,notes.push('Coordinated colors');
+ else points+=8,notes.push('Similar tones may need contrast');
+ if (bottom.inseam===data.profile.inseam&&['high','extra-high'].includes(bottom.rise)) points+=20,notes.push('Exact inseam and preferred rise');
+ else if (bottom.inseam>data.profile.inseam&&['high','extra-high'].includes(bottom.rise)) points+=14,notes.push('May need hemming');
+ else notes.push('Check pant length and rise');
+ if (!top.compromise && !layer?.compromise) points+=10,notes.push('No flagged top or layer fit trade-off');
+ const polish=shoes.color==='brown'||layer?.need==='blazer'||layer?.id==='blazer';
+ const cozy=top.id==='sweater'||['cardigan','coat'].includes(layer?.need ?? layer?.id);
+ if (style==='Everyday'||(style==='Polished'&&polish)||(style==='Cozy'&&cozy)) points+=10,notes.push('Matches '+style.toLowerCase()+' styling');
+ return {points,notes};
+}
+function resolve(id) {
+ return id?.startsWith('shop:')?catalog.find(item=>'shop:'+item.id===id):data.closet.find(item=>item.id===id);
+}
+function getOwnedCombos(extra=null,style='Everyday') {
+ const scope=owned();
+ const choices=slot=>extra?.slot===slot?[extra]:scope.filter(item=>item.slot===slot);
+ const combinations=[];
+ for (const top of choices('top')) for (const bottom of choices('bottom')) for (const shoes of choices('shoes')) {
+  const pieces={top,bottom,shoes};
+  if(extra?.slot==='layer') pieces.layer=extra;
+  if(extra?.slot==='belt') pieces.belt=extra;
+  combinations.push({pieces,...outfitScore(pieces,style)});
+ }
+ return combinations;
+}
+function impact(item) {
+ if(owned().some(piece=>piece.source===item.id)) return 0;
+ return getOwnedCombos(item).filter(combo=>combo.points>=80).length;
+}
+function renderShop() {
+ const counts=summary();
+ const list=catalog.filter(item=>(!filters.category||item.need===filters.category)
+  && (filters.fit==='all'||(filters.fit==='long'&&['exact','hem'].includes(fits(item)))||fits(item)===filters.fit)
+  && (!filters.budget||(item.price!==null&&item.price<=counts.left))
+  && (!filters.query||[item.name,item.retailer,item.note,capsule.find(piece=>piece.id===item.need).name].join(' ').toLowerCase().includes(filters.query.toLowerCase())));
+ if(filters.sort==='price') list.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
+ if(filters.sort==='outfits') list.sort((a,b)=>impact(b)-impact(a));
+ return '<section class="hero"><div><div class="eyebrow">Earthy modern classic</div><h1>The capsule<br>edit.</h1><p>Everyday layers and full-length fits, chosen to work with the pieces you own.</p><div class="swatches" aria-label="Ivory, camel, olive, espresso and indigo palette">'+['ivory','camel','olive','espresso','indigo'].map(color=>'<span style="background:'+colors[color]+'"></span>').join('')+'</div></div><img src="https://content.gapinc.com/b/0063/196/291/cn63196291.png?width=737" alt="Camel blazer with a tonal outfit" referrerpolicy="no-referrer"></section>'
+ +'<section class="section"><div class="heading"><h2>Shop the missing pieces</h2><span class="pill">'+money(counts.left)+' available</span></div>'
+ +'<div class="toolbar"><label>Find <input id="query" type="search" placeholder="Color, retailer or piece" value="'+esc(filters.query)+'"></label>'
+ +'<label>Piece <select id="category">'+options(capsule.filter(item=>!item.owned).map(item=>[item.id,item.name]),filters.category,'All pieces')+'</select></label>'
+ +'<label>Fit <select id="fit">'+options([['all','Any fit'],['exact','Exact inseam + high rise'],['long','Exact or hem + high rise'],['tall','Tall tops and layers'],['review','Fit needs review']],filters.fit)+'</select></label>'
+ +'<label>Sort <select id="sort">'+options([['edit','Capsule order'],['price','Price low to high'],['outfits','Outfits unlocked']],filters.sort)+'</select></label>'
+ +'<label><input type="checkbox" id="budgetFilter" '+(filters.budget?'checked':'')+'> Within budget</label></div>'
+ +'<p class="muted" id="results">'+list.length+(list.length===1?' listing':' listings')+' · retailer pages checked November 28, 2026 · size and color stock unverified</p>'
+ +'<div class="grid" id="catalog">'+(list.length?list.map(productCard).join(''):'<p>No listings match these filters.</p>')+'</div>'
+ +'<p class="section muted"><small>Prices are retailer page observations in USD. Sales and sizing can change. Taxes, shipping and alterations are extra. Outfit counts use the current closet and a compatibility score of at least 80.</small></p></section>';
+}
+function options(rows,selected,blank) {
+ return (blank===undefined?'':'<option value="">'+esc(blank)+'</option>')+rows.map(([value,text])=>'<option value="'+esc(value)+'" '+(value===selected?'selected':'')+'>'+esc(text)+'</option>').join('');
+}
+function productCard(item) {
+ const fit=fits(item),status=data.wish[item.id]?.status;
+ return '<article class="card">'+media(item)+'<div class="details"><div class="label">'+esc(item.retailer)+' · '+(item.price===null?'Price unverified':money(item.price))+'</div>'
+ +'<h3>'+esc(item.name)+'</h3><div class="tags"><span class="tag '+(fit==='review'?'warn':'good')+'">'+fitLabels[fit]+'</span><span class="tag">'+impact(item)+' outfits unlocked</span>'
+ +(!pending(item)?'<span class="tag">Gap filled</span>':'')+'</div><p class="fittext">'+esc(item.note)+'</p><small>Size and color stock unverified</small>'
+ +'<div class="actions"><a class="button primary" href="'+esc(item.url)+'" target="_blank" rel="noreferrer">Visit retailer ↗</a><button data-act="try" data-id="'+item.id+'">Try on outfit</button><button data-act="wish" data-id="'+item.id+'" '+(status?'disabled':'')+'>'+(status?'In wishlist':'Add to wishlist')+'</button></div></div></article>';
+}
+function renderCloset() {
+ const all=data.closet, have=owned().length;
+ const list=all.filter(item=>closetFilter==='all'||(closetFilter==='owned'?item.owned:!item.owned));
+ return '<div class="heading section"><h1>My closet</h1><button class="primary" data-act="add">Add clothing</button></div>'
+ +'<p>'+have+' owned · '+(all.length-have)+' needed</p><progress value="'+have+'" max="'+Math.max(1,all.length)+'" aria-label="Wardrobe audit progress"></progress>'
+ +'<div class="toolbar"><label>Show <select id="closetFilter">'+options([['all','Full audit'],['owned','Owned'],['needed','Needed']],closetFilter)+'</select></label></div>'
+ +'<div class="grid">'+(list.length?list.map(item=>'<article class="card">'+media(item)+'<div class="details"><h3>'+esc(item.name)+'</h3><p class="muted">'+slots[item.slot]+(item.inseam?' · '+item.inseam+'″ inseam':'')+(item.rise?' · '+esc(item.rise)+' rise':'')+'</p>'
+ +(item.note?'<small>'+esc(item.note)+'</small>':'')+'<div class="actions"><button data-act="toggle" data-id="'+esc(item.id)+'" aria-pressed="'+Boolean(item.owned)+'">'+(item.owned?'Owned':'Needed')+'</button><button data-act="edit" data-id="'+esc(item.id)+'">Edit</button></div></div></article>').join(''):'<p>No clothing in this view.</p>')+'</div>';
+}
+function renderStudio() {
+ const pieces=Object.fromEntries(Object.entries(outfit).map(([slot,id])=>[slot,resolve(id)]).filter(([,item])=>item));
+ const score=outfitScore(pieces,mood);
+ return '<h1>Outfit studio</h1><p class="muted">Build an outfit from your closet and try in a piece you’re considering.</p><div class="split section"><div class="box fields">'
+ +'<label>Style<select id="mood">'+options(['Everyday','Polished','Cozy'].map(name=>[name,name]),mood)+'</select></label><label><span><input id="onlyOwned" type="checkbox" '+(onlyOwned?'checked':'')+'> Owned pieces only</span></label>'
+ +Object.entries(slots).map(([slot,label])=>{
+  const choices=data.closet.filter(item=>item.slot===slot&&(item.owned||!onlyOwned)).map(item=>[item.id,item.name+(item.owned?' · Owned':' · Audit need')]);
+  if(!onlyOwned) choices.push(...catalog.filter(item=>item.slot===slot).map(item=>['shop:'+item.id,item.name+' · Shop']));
+  return '<label>'+label+'<select data-slot="'+slot+'">'+options(choices,outfit[slot],'Choose '+label.toLowerCase())+'</select></label>';
+ }).join('')
+ +'<div class="actions wide"><button type="button" data-act="generate" class="primary">Generate from closet</button><button type="button" data-act="clear">Clear</button></div></div>'
+ +'<div class="box"><div class="heading"><h3>Your outfit</h3><span class="tag good">'+score.points+'/100 compatibility</span></div><div class="tiles">'
+ +(Object.keys(pieces).length?Object.entries(slots).filter(([slot])=>pieces[slot]).map(([slot])=>'<div>'+media(pieces[slot])+'<p>'+esc(pieces[slot].name)+'</p><small>'+(outfit[slot].startsWith('shop:')?'Prospective':pieces[slot].owned?'Owned':'Audit need')+'</small></div>').join(''):'<p>Pick your first piece or generate an outfit.</p>')+'</div>'
+ +'<p class="muted">'+esc(score.notes.join(' · '))+'</p><p><small>The score uses colors, the recorded fit and your selected style.</small></p>'
+ +'<form id="saveOutfit" class="actions"><label>Outfit name <input name="name" maxlength="80" required placeholder="Saturday errands"></label><button class="primary" '+(['top','bottom','shoes'].every(slot=>pieces[slot])?'':'disabled')+'>Save outfit</button></form></div></div>'
+ +'<section class="section"><div class="heading"><h2>Saved outfits</h2></div><div class="rows">'+(data.outfits.length?data.outfits.map(saved=>'<div class="box row"><div><strong>'+esc(saved.name)+'</strong><br><small>'+esc(Object.values(saved.pieces).map(id=>resolve(id)?.name??'Removed item').join(' · '))+'</small></div><div class="actions"><button data-act="load-outfit" data-id="'+esc(saved.id)+'">Open</button><button data-act="drop-outfit" data-id="'+esc(saved.id)+'">Remove</button></div></div>').join(''):'<p>Your saved outfits will appear here.</p>')+'</div></section>';
+}
+function renderWishlist() {
+ const counts=summary();
+ const list=catalog.filter(item=>data.wish[item.id]);
+ return '<h1>Wishlist &amp; budget</h1><div class="stats"><span class="pill">Planned '+money(counts.planned)+'</span><span class="pill">Spent '+money(counts.bought)+'</span><strong class="'+(counts.left<0?'danger':'')+'">'+money(Math.abs(counts.left))+(counts.left<0?' over budget':' remaining')+'</strong></div>'
+ +'<form class="toolbar" id="budgetForm"><label>Budget (USD) <input name="budget" type="number" required min="0" max="100000" step=".01" value="'+data.budget+'"></label><button>Save budget</button></form>'
+ +(counts.unknown?'<p class="danger">'+counts.unknown+' planned or bought '+(counts.unknown===1?'item needs a price':'items need prices')+' before the remaining budget is complete.</p>':'')
+ +'<p class="muted">Save ideas, plan purchases, or track what you paid. Planned and bought pieces both count toward the budget.</p>'
+ +'<div class="rows section">'+(list.length?list.map(item=>{
+ const entry=data.wish[item.id];
+ return '<article class="box"><div class="heading"><div><h3>'+esc(item.name)+'</h3><small>'+esc(item.retailer)+' · '+esc(item.note)+'</small></div><a class="button" href="'+esc(item.url)+'" target="_blank" rel="noreferrer">Visit retailer ↗</a></div>'
+ +'<form class="fields" data-wishform="'+item.id+'"><label>Status<select name="status">'+options([['saved','Saved idea'],['planned','Planned'],['bought','Bought']],entry.status)+'</select></label>'
+ +'<label>My price (USD)<input name="price" type="number" min="0" max="100000" step=".01" value="'+esc(entry.price??'')+'"></label>'
+ +'<div class="actions wide"><button class="primary">Update</button><button type="button" data-act="try" data-id="'+item.id+'">Try on outfit</button><button type="button" data-act="drop-wish" data-id="'+item.id+'">Remove</button></div></form></article>';
+ }).join(''):'<p>Save a piece from the shop to start your wishlist.</p>')+'</div>';
+}
+const profileLabels={height:'Height',size:'US size',inseam:'Target inseam (inches)',rise:'Preferred rise',palette:'Colors',tops:'Top fit',lifestyle:'Lifestyle',avoid:'Avoid',waist:'Waist (inches)',hip:'Hip (inches)',bust:'Bust (inches)',sleeve:'Sleeve (inches)',notes:'Fit notes'};
+function renderProfile() {
+ return '<h1>Fit passport</h1><p class="muted">Your inseam sets the catalog’s exact-length and hemming filters.</p><form class="box fields section" id="profileForm">'
+ +Object.entries(profileLabels).map(([key,label])=>'<label>'+label+'<input name="'+key+'" value="'+esc(data.profile[key])+'" '+(key==='inseam'?'type="number" min="1" max="60" step=".1" required':'maxlength="500"')+'></label>').join('')
+ +'<div class="actions wide"><button class="primary">Save profile</button></div></form>'
+ +'<section class="section box"><h3>Local data &amp; backups</h3><p>Closet photos, wishlist, outfits and measurements are saved in this browser. Export a copy before switching between the HTML file and a hosted copy.</p><div class="actions"><button data-act="export">Export backup</button><button data-act="import">Import backup</button></div></section>';
+}
+function render() {
+ const active=document.activeElement?.dataset?.view;
+ byId('nav').innerHTML=['Shop','Closet','Studio','Wishlist','Profile'].map(name=>'<button data-view="'+name+'" '+(name===view?'aria-current="page"':'')+'>'+name+'</button>').join('');
+ byId('main').innerHTML=({Shop:renderShop,Closet:renderCloset,Studio:renderStudio,Wishlist:renderWishlist,Profile:renderProfile})[view]();
+ if(active) byId('nav').querySelector('[data-view="'+active+'"]')?.focus({preventScroll:true});
+}
+function go(name) {
+ view=name;
+ render();
+ window.scrollTo(0,0);
+}
+function editItem(id) {
+ const item=resolve(id)??{name:'',slot:'top',color:'ivory',owned:true};
+ const dialog=byId('editor');
+ dialog.innerHTML='<h2 id="editorTitle">'+(id?'Edit clothing':'Add clothing')+'</h2><form id="clothingForm" class="fields section">'
+ +'<label>Name<input name="name" maxlength="120" value="'+esc(item.name)+'" required></label>'
+ +'<label>Type<select name="slot">'+options(Object.entries(slots),item.slot)+'</select></label>'
+ +'<label>Color<select name="color">'+options(Object.keys(colors).map(color=>[color,color]),item.color)+'</select></label>'
+ +'<label>Inseam (inches)<input name="inseam" type="number" min="1" max="60" step=".1" value="'+esc(item.inseam??'')+'"></label>'
+ +'<label>Rise<select name="rise">'+options(['high','extra-high','mid','low'].map(rise=>[rise,rise]),item.rise,'Unknown / optional')+'</select></label>'
+ +'<label>Photo<input name="photo" type="file" accept="image/*"></label><label class="wide">Notes<input name="note" maxlength="500" value="'+esc(item.note??'')+'"></label>'
+ +'<label class="wide"><span><input name="owned" type="checkbox" '+(item.owned?'checked':'')+'> I own this piece</span></label>'
+ +(item.photo?'<label class="wide"><span><input type="checkbox" name="removePhoto"> Remove existing photo</span></label>':'')
+ +'<div class="actions wide"><button class="primary">Save clothing</button><button type="button" data-act="cancel-edit">Cancel</button>'
+ +(id?'<button type="button" data-act="delete-item" data-id="'+esc(id)+'">Delete</button>':'')+'</div></form>';
+ dialog.setAttribute('aria-labelledby','editorTitle');
+ dialog.dataset.id=id??'';
+ dialog.showModal();
+}
+async function photoData(file) {
+ if(file.size>20_000_000) throw Error('Choose a photo under 20 MB.');
+ const source=URL.createObjectURL(file);
+ try {
+  const img=new Image();
+  img.src=source;
+  await img.decode();
+  const scale=Math.min(1,900/Math.max(img.width,img.height));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(img.width*scale));
+  canvas.height=Math.max(1,Math.round(img.height*scale));
+  const context=canvas.getContext('2d');
+  context.fillStyle='#ffffff';
+  context.fillRect(0,0,canvas.width,canvas.height);
+  context.drawImage(img,0,0,canvas.width,canvas.height);
+  return canvas.toDataURL('image/jpeg',0.81);
+ } catch { throw Error('This photo could not be opened. Try JPG, PNG or WebP.'); }
+ finally { URL.revokeObjectURL(source); }
+}
+function exportData() {
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const anchor=document.createElement('a');
+ anchor.href=url;
+ anchor.download='Karas-Closet-backup.json';
+ anchor.click();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);
+ notify('Backup exported.');
+}
+document.addEventListener('error',event=>{
+ if(event.target instanceof HTMLImageElement) event.target.hidden=true;
+},true);
+document.addEventListener('input',event=>{
+ if(event.target.id!=='query') return;
+ filters.query=event.target.value;
+ const wrapper=document.createElement('div');
+ wrapper.innerHTML=renderShop();
+ for(const id of ['results','catalog']) byId(id).innerHTML=wrapper.querySelector('#'+id).innerHTML;
+});
+document.addEventListener('change',async event=>{
+ const target=event.target,id=target.id;
+ if(['category','fit','sort'].includes(id)) filters[id]=target.value,render(),byId(id)?.focus();
+ if(id==='budgetFilter') filters.budget=target.checked,render(),byId(id)?.focus();
+ if(id==='closetFilter') closetFilter=target.value,render(),byId(id)?.focus();
+ if(id==='mood') mood=target.value,render(),byId(id)?.focus();
+ if(id==='onlyOwned') {
+  onlyOwned=target.checked;
+  if(onlyOwned) outfit=Object.fromEntries(Object.entries(outfit).filter(([,piece])=>resolve(piece)?.owned));
+  render();
+  byId(id)?.focus();
+ }
+ if(target.dataset.slot) {
+  outfit[target.dataset.slot]=target.value;
+  render();
+  document.querySelector('[data-slot="'+target.dataset.slot+'"]')?.focus();
+ }
+ if(id==='importFile'&&target.files.length) {
+  try {
+   if(target.files[0].size>20_000_000) throw Error('Choose a backup under 20 MB.');
+   const backup=restore(JSON.parse(await target.files[0].text()));
+   if(confirm('Replace this browser’s closet with the selected backup?')) {
+    outfit={};
+    if(commit(backup)) notify('Backup imported.');
+   }
+  } catch(error) { notify(error instanceof SyntaxError?'This file is not valid JSON.':error.message); }
+  finally { target.value=''; }
+ }
+});
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button) return;
+ if(button.dataset.view) go(button.dataset.view);
+ const {act,id}=button.dataset;
+ const product=catalog.find(item=>item.id===id);
+ if(act==='try'&&product) {
+  onlyOwned=false;
+  outfit[product.slot]='shop:'+id;
+  const best=getOwnedCombos(product,mood).sort((a,b)=>b.points-a.points)[0];
+  for(const [slot,piece] of Object.entries(best?.pieces??{})) if(!outfit[slot]) outfit[slot]=piece.id;
+  go('Studio');
+ }
+ if(act==='wish'&&product) { if(change(next=>{next.wish[id]={status:'saved',price:product.price};})) notify('Added to wishlist.'); }
+ if(act==='drop-wish') change(next=>{delete next.wish[id];});
+ if(act==='toggle') change(next=>{const item=next.closet.find(piece=>piece.id===id);item.owned=!item.owned;});
+ if(act==='add'||act==='edit') editItem(id);
+ if(act==='cancel-edit') byId('editor').close();
+ if(act==='delete-item'&&confirm('Delete this clothing item from your closet?')) {
+  const clear=selections=>Object.fromEntries(Object.entries(selections).filter(([,piece])=>piece!==id));
+  outfit=clear(outfit);
+  if(change(next=>{
+   next.closet=next.closet.filter(item=>item.id!==id);
+   for(const saved of next.outfits) saved.pieces=clear(saved.pieces);
+  })) byId('editor').close();
+ }
+ if(act==='clear') outfit={},render();
+ if(act==='generate') {
+  const combos=getOwnedCombos(null,mood);
+  if(!combos.length) { notify('Mark at least one top, bottom and pair of shoes as owned.'); return; }
+  const layers=owned().filter(item=>item.slot==='layer');
+  if(mood!=='Everyday') {
+   for(const combo of combos.slice()) for(const layer of layers) {
+    const pieces={...combo.pieces,layer};
+    combos.push({pieces,...outfitScore(pieces,mood)});
+   }
+  }
+  const maxScore=combos.reduce((max,entry)=>Math.max(max,entry.points),0);
+  const best=combos.filter(combo=>combo.points===maxScore);
+  const alternate=best.filter(combo=>Object.entries(combo.pieces).some(([slot,item])=>outfit[slot]!==item.id));
+  const choices=alternate.length?alternate:best;
+  const pieces=choices[Math.floor(Math.random()*choices.length)].pieces;
+  const belt=owned().find(item=>item.slot==='belt');
+  if(belt) pieces.belt=belt;
+  outfit=Object.fromEntries(Object.entries(pieces).map(([slot,item])=>[slot,item.id]));
+  render();
+ }
+ if(act==='load-outfit') {
+  const saved=data.outfits.find(item=>item.id===id);
+  if(saved) outfit={...saved.pieces},mood=saved.mood,onlyOwned=false,render();
+ }
+ if(act==='drop-outfit') change(next=>{next.outfits=next.outfits.filter(item=>item.id!==id);});
+ if(act==='export') exportData();
+ if(act==='import') byId('importFile').click();
+});
+document.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.target;
+ const values=new FormData(form);
+ if(form.id==='budgetForm') {
+  if(change(next=>{next.budget=Number(values.get('budget'));})) notify('Budget saved.');
+ }
+ if(form.id==='profileForm') {
+  if(change(next=>{for(const key of Object.keys(profile)) next.profile[key]=key==='inseam'?Number(values.get(key)):String(values.get(key)).trim();})) notify('Profile saved.');
+ }
+ if(form.dataset.wishform) {
+  const id=form.dataset.wishform,status=values.get('status');
+  const price=values.get('price')===''?null:Number(values.get('price'));
+  if(change(next=>{
+   next.wish[id]={status,price};
+   if(status==='bought'){
+    const item=catalog.find(piece=>piece.id===id);
+    const need=next.closet.find(piece=>piece.id===item.need);
+    if(!next.closet.some(piece=>piece.source===id)) {
+     const clothing={id:need&&!need.owned?need.id:newId(),name:item.name,slot:item.slot,color:item.color,
+      photo:item.photo,owned:true,source:id,note:'Purchased from '+item.retailer+'. '+item.note};
+     if(need&&!need.owned) Object.assign(need,clothing);
+     else next.closet.push(clothing);
+    }
+   }
+  })) notify(status==='bought'?'Purchase recorded and added to your closet.':'Wishlist updated.');
+ }
+ if(form.id==='saveOutfit') {
+  const name=String(values.get('name')).trim();
+  if(!name) {notify('Enter an outfit name.');return;}
+  if(change(next=>{next.outfits.push({id:newId(),name,mood,pieces:{...outfit}});})) notify('Outfit saved.');
+ }
+ if(form.id==='clothingForm') {
+  const dialog=byId('editor');
+  const name=String(values.get('name')).trim();
+  if(!name) { notify('Enter a clothing name.'); return; }
+  const id=dialog.dataset.id||newId();
+  const button=form.querySelector('button.primary');
+  button.disabled=true;
+  try{
+   const prior=resolve(id);
+   let photo=values.has('removePhoto')?'':prior?.photo??'';
+   if(values.get('photo')?.size) photo=await photoData(values.get('photo'));
+   if(!dialog.open||dialog.querySelector('form')!==form) return;
+   const item={id,name,slot:values.get('slot'),color:values.get('color'),inseam:values.get('inseam')?Number(values.get('inseam')):null,rise:values.get('rise'),note:String(values.get('note')).trim(),owned:values.has('owned'),photo,source:prior?.source??''};
+   if(change(next=>{
+    const index=next.closet.findIndex(piece=>piece.id===id);
+    if(index>=0) next.closet[index]=item;
+    else next.closet.push(item);
+    if(prior&&prior.slot!==item.slot){
+     if(outfit[prior.slot]===id) delete outfit[prior.slot];
+     for(const saved of next.outfits) if(saved.pieces[prior.slot]===id) delete saved.pieces[prior.slot];
+    }
+   })) {dialog.close();notify('Clothing saved.');}
+  } catch(error) {notify(error.message);}
+  finally {button.disabled=false;}
+ }
+});
+render();
+if(loadProblem) notify('Saved data could not be loaded. Export or import a valid backup from Profile.');
+</script>
+</body>
+</html>
+
